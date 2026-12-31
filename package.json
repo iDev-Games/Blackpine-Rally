@@ -1,0 +1,21 @@
+{
+  "name": "rally-game",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "idev-engine": "^0.8.91"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@webgpu/types": "^0.1.74",
+    "tsx": "^4.23.18",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21"
+  }
+}

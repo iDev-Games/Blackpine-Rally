@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blackpine Rally</title>
+<link rel="icon" href="data:,"><style>
+/* The opening titles are part of the page, so they show at once and play while the game loads. Only opacity and transform move: those keep running smoothly while the main thread is busy. */
+#intro { position: fixed; inset: 0; z-index: 50; background: #07090b; color: #f1eee6; font: 700 italic clamp(30px, 5.4vw, 104px)/1 "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif; letter-spacing: -.01em; text-align: center; cursor: default; user-select: none; animation: intro-out .7s 8s both; }
+#intro p { position: absolute; inset: 0; margin: 0; padding: 0 6vw; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; animation: intro-card 3.6s .3s both; }
+#intro p + p { animation-delay: 4.2s; }
+#intro b { color: #ff5a1f; font-weight: inherit; }
+#intro i { display: block; width: min(34vw, 460px); height: 4px; margin-top: .42em; background: #ff5a1f; transform: scaleX(0); animation: intro-line 2.6s .7s both cubic-bezier(.2, .7, .2, 1); }
+#intro p + p i { animation-delay: 4.6s; }
+#intro.skip { opacity: 0; transition: opacity .35s; animation: none; }
+@keyframes intro-card { 0% { opacity: 0; transform: scale(.97); } 20%, 80% { opacity: 1; } 100% { opacity: 0; transform: scale(1.03); } }
+@keyframes intro-line { 0% { transform: scaleX(0); } 60%, 100% { transform: scaleX(1); } }
+@keyframes intro-out { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #intro i { animation: none; transform: none; } @keyframes intro-card { 0%, 100% { opacity: 0; } 20%, 80% { opacity: 1; } } }
+</style></head>
+<body><canvas id="view"></canvas><div id="app"></div><div id="intro"><p><span><b>iDev</b> Games Presents</span><i></i></p><p><span>A Game Created With <b>iDev</b> Engine</span><i></i></p></div>
+<script>
+(() => {
+  const el = document.getElementById('intro'), keys = ['keydown', 'pointerdown']; let gone = false, held = true;
+  const end = () => { el.remove(); for (const k of keys) removeEventListener(k, skip, true); };
+  const skip = (e) => { if (e) { e.stopImmediatePropagation(); if (e.repeat) return; } if (gone) return; gone = true; el.classList.add('skip'); setTimeout(end, 380); };       // the press that skips must not also press a menu button
+  let again = null; try { again = sessionStorage.getItem('blackpine.again'); } catch { /* private window */ }
+  if (again || new URLSearchParams(location.search).has('auto')) return el.remove();
+  for (const k of keys) addEventListener(k, skip, true);
+  el.addEventListener('animationend', (e) => { if (e.target === el && !gone) { gone = true; end(); } });
+  const pad = () => { if (gone) return; let on = false; try { on = [...navigator.getGamepads()].some((p) => p && p.buttons.some((b) => b.pressed)); } catch { /* not allowed in this frame */ } if (on && !held) skip(); held = on; requestAnimationFrame(pad); }; pad();
+})();
+</script>
+<script type="module" src="/src/main.ts"></script></body></html>
