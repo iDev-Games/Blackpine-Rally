@@ -26,3 +26,5 @@ Checks: `npx tsx tests/sim.ts pad`, `npx tsx tests/sim.ts stage`, `npx tsx tests
 A test runs with another car or course like this: `CAR=goshawk PLACE=vesper COURSE=2 npx tsx tests/sim.ts stage`. `tests/corner.ts` is a clumsy player on a pad, `tests/map.ts` checks every course, `tests/maps.ts check` the menu's maps.
 Opening titles: in `index.html`, so they play while the game loads; any key, click or pad button skips them, and `?auto` leaves them out.
 Pages: `/?auto` lets the autopilot drive, `/?car=goshawk&place=vesper&course=2`, `/?quality=low|medium|high`, `/lab.html` shows the car alone (dev server only).
+
+Licence: [MIT](LICENSE).
